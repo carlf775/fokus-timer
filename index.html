@@ -168,54 +168,30 @@ body.ring #time{opacity:1;color:var(--acc2);animation:pulse .9s ease-in-out infi
 .bob{animation:mbob 1.2s ease-in-out infinite alternate}
 @keyframes mbob{from{translate:0 -2%}to{translate:0 2%}}
 .pop.bob{animation:mpop .4s cubic-bezier(.2,1.8,.4,1) var(--pd,0s) forwards,mbob 1.2s ease-in-out .4s infinite alternate}
-/* oiia */
-.m-oiia .ma{background:conic-gradient(#ff2d78,#ffd60a,#30d158,#0a84ff,#bf5af2,#ff2d78);animation:hue .5s linear infinite}
-@keyframes hue{to{filter:hue-rotate(360deg)}}
-.sp{display:inline-block;animation:y3d .22s linear infinite}
-@keyframes y3d{to{transform:rotateY(360deg)}}
-/* pedro */
-.m-pedro .ma{background:#0b0620}
-.lights{position:absolute;inset:0;background:radial-gradient(circle at 15% 0,rgba(255,45,120,.8),transparent 45%),radial-gradient(circle at 85% 0,rgba(10,132,255,.8),transparent 45%),radial-gradient(circle at 50% 110%,rgba(48,209,88,.6),transparent 50%);animation:hue 1.6s steps(8) infinite}
-.zs{display:inline-block;animation:zspin .9s linear infinite}
+/* tempura */
+.m-tempura .ma{background:radial-gradient(circle at 50% 70%,#fff1d6,#ffb85c 70%)}
+.wob{animation:twob .5s ease-in-out infinite alternate}
+@keyframes twob{from{rotate:-8deg}to{rotate:8deg}}
+/* doomcat */
+.m-doom .ma{background:radial-gradient(circle at 50% 45%,#555,#111 75%);filter:grayscale(1) contrast(1.25)}
+.tear{animation:tear 1s ease-in infinite}
+@keyframes tear{from{opacity:1;translate:0 0}to{opacity:0;translate:0 300%}}
+/* lalala pipipi */
+.m-pipi .ma{background:radial-gradient(circle at 50% 40%,#fff6fb,#ffc8e2 75%)}
+.lookup{animation:lookup 2.2s cubic-bezier(.3,0,.2,1) .3s both}
+@keyframes lookup{0%{rotate:38deg;translate:0 8%;scale:.9}70%{rotate:0deg;translate:0 0;scale:1}100%{rotate:0deg;scale:1.18}}
+/* 2027 is the new 2017 */
+.m-y17 .ma{background:linear-gradient(135deg,#ff00cc,#3333ff 50%,#00e5ff);filter:saturate(1.6) contrast(1.2)}
+.fs{display:inline-block;animation:zspin .25s linear infinite}
 @keyframes zspin{to{transform:rotate(360deg)}}
-/* moai */
-.m-moai .ma{background:radial-gradient(circle at 50% 45%,#3a3a3a,#000 70%)}
-.slam{animation:mslam .25s cubic-bezier(.3,1.6,.5,1) .3s both,mzoom .35s ease-out 1.6s forwards}
-@keyframes mslam{from{opacity:0;scale:3}to{opacity:1;scale:1}}
-@keyframes mzoom{to{scale:1.4}}
-.mt.deadpan{font:400 .07em/1 "Times New Roman",Times,serif;text-transform:none;text-shadow:none;letter-spacing:0;color:#ddd}
-/* metal pipe */
-.m-pipe .ma{background:linear-gradient(#9aa3ab 0 72%,#6b737a 72%)}
-.pipe{position:absolute;left:10%;top:58%;width:80%;height:14%;border-radius:999px;background:linear-gradient(#f2f4f6,#a5adb5 35%,#5b636b 70%,#c4cad0);box-shadow:0 10px 14px rgba(0,0,0,.35);animation:pfall 1s .3s both}
-.pipe::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6%;border-radius:50%;background:#3a4046;box-shadow:inset 3px 0 0 #1c2024}
-@keyframes pfall{0%{transform:translateY(-700%) rotate(-30deg);animation-timing-function:cubic-bezier(.55,0,1,.6)}55%{transform:translateY(0) rotate(5deg);animation-timing-function:ease-out}70%{transform:translateY(-55%) rotate(-4deg);animation-timing-function:ease-in}85%{transform:translateY(0) rotate(2deg)}93%{transform:translateY(-12%) rotate(-1deg)}100%{transform:none}}
-/* crab rave */
-.m-crab .ma{background:radial-gradient(circle at 50% 120%,#ff2d78,#3b0a6b 60%,#12031f)}
-.crab{animation:crab .43s ease-in-out infinite alternate}
-@keyframes crab{from{translate:0 0;rotate:-14deg}to{translate:0 -14%;rotate:14deg}}
-/* absolute cinema */
-.m-cinema .ma{background:radial-gradient(ellipse at 50% 12%,#aaa 0,#3a3a3a 30%,#080808 65%);filter:grayscale(1) contrast(1.2);animation:flick .12s steps(2) infinite}
-@keyframes flick{to{opacity:.9}}
-.cin{position:absolute;left:0;right:0;top:38%;transform:translateY(-50%);text-align:center;color:#fff;font:700 .085em/1 Georgia,"Times New Roman",serif;letter-spacing:.04em;white-space:nowrap;text-shadow:0 0 14px #000,0 2px 4px #000;opacity:0;animation:mtin .5s ease-out .9s forwards}
-.cin small{display:block;font:italic 400 .42em/1.8 Georgia,serif;letter-spacing:.1em;opacity:.85}
-.hands{opacity:0;animation:hup .5s cubic-bezier(.2,1.5,.4,1) var(--pd) forwards}
-@keyframes hup{from{opacity:0;translate:0 60%}to{opacity:1;translate:0 0}}
-/* tung tung sahur */
-.m-sahur .ma{background:radial-gradient(circle at 82% 16%,#fff6c2 0 4%,transparent 4.5%),linear-gradient(#0b1440,#2b1a5e 72%,#4a2a20 72%)}
-.log{animation:tung .3s ease-in-out .3s infinite}
-@keyframes tung{0%,100%{scale:1 1;translate:0 0}40%{scale:1.08 .9;translate:0 3%}70%{scale:.95 1.07;translate:0 -6%}}
-.bat{animation:swing .3s ease-in-out .3s infinite}
-@keyframes swing{0%,100%{rotate:-35deg}50%{rotate:15deg}}
-.tw{display:inline-block;opacity:0;animation:mpop .2s ease-out var(--pd) forwards;margin:0 .1em}
-/* hampter */
-.m-ham .ma{background:#f2f2f2}
-.m-ham .mt.bot{bottom:15%}
-.mt.plain{font:400 .055em/1.2 Arial,Helvetica,sans-serif;text-transform:none;text-shadow:none;color:#111;letter-spacing:0}
-/* bro */
-.m-bro .ma{background:radial-gradient(circle at 50% 40%,#3b3b4a,#0c0c12 75%)}
-.slowz{animation:slowz 7s linear forwards}
-@keyframes slowz{from{scale:1}to{scale:1.3}}
-.mt.tt{font:700 .066em/1.25 Inter,sans-serif;text-transform:none;text-shadow:none;letter-spacing:-.01em;width:fit-content;margin:0 auto;padding:.12em .5em;background:#fff;color:#000;border-radius:.3em;white-space:nowrap}
+/* evil chess bot */
+.m-chess .ma{background:repeating-conic-gradient(#769656 0 25%,#eeeed2 0 50%) 0 0/16% 23%}
+.bot1{animation:fadeout .3s ease-in 1.5s forwards}
+.bot2{opacity:0;animation:mpop .35s cubic-bezier(.2,1.8,.4,1) 1.6s forwards}
+@keyframes fadeout{to{opacity:0;scale:.6}}
+.bub{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#fff;color:#111;font:700 .075em/1.3 Inter,sans-serif;padding:.35em .8em;border-radius:1em;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}
+.bub.a{animation:fadeout .2s 1.5s forwards}
+.bub.b{opacity:0;background:#111;color:#ff453a;animation:mpop .3s 1.7s forwards}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes slam{0%{transform:scale(5) rotate(-18deg);opacity:0}45%{opacity:1}60%{transform:scale(.85) rotate(5deg)}78%{transform:scale(1.1) rotate(-3deg)}100%{transform:scale(1) rotate(-4deg);opacity:1}}
 @keyframes wob{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.06) rotate(3deg)}}
@@ -492,46 +468,29 @@ const SFX={
 /* ---------- Memes ---------- */
 const E=(ch,x,y,sz,cls,extra)=>'<span class="em '+(cls||'')+'" style="left:'+x+'%;top:'+y+'%;font-size:'+sz+'em;'+(extra||'')+'">'+ch+'</span>';
 const MEMES={
-  oiia:{r:['#ff2d78','#0a84ff'],rain:['🐈','🌈'],
-    top:()=>'oiia oiia',bot:t=>t.identifier+' færdig',bd:'.8s',
-    art:()=>E('<span class="sp">🐈</span>',50,55,.5,'pop')},
-  pedro:{r:['#5e2bff','#ff2d78'],rain:['🦝','🪩'],
-    top:()=>'Pedro pedro pedro',bot:t=>t.identifier+' → review',
-    art:()=>'<div class="lights"></div>'+E('🪩',50,10,.16,'')+E('<span class="zs">🦝</span>',50,58,.42,'pop')},
-  moai:{r:['#2a2a2a','#111'],rain:['🗿'],hits:[.35,1.6],cap:'deadpan',
-    top:()=>'',bot:t=>t.identifier+' lukket.',bd:'1.7s',
-    art:()=>E('🗿',50,48,.55,'slam')},
-  pipe:{r:['#8a939b','#5b636b'],rain:['🔩'],hits:[.85,1.15],
-    top:()=>'*metal pipe-lyd*',bot:t=>t.identifier+' ramte review',bd:'1.3s',
-    art:()=>'<div class="pipe"></div>'},
-  crab:{r:['#ff2d78','#3b0a6b'],rain:['🦀'],
-    top:t=>t.identifier+' is gone',bot:()=>'',
-    art:()=>[12,31,50,69,88].map((x,i)=>E('<span class="crab" style="display:inline-block;animation-delay:-'+(i%2*.43)+'s">🦀</span>',x,62,.2,'pop','--pd:'+(.1+i*.1)+'s')).join('')},
-  cinema:{r:['#444','#111'],rain:['🎬','🍿'],hits:[.9],
-    top:()=>'',bot:()=>'',
-    art:t=>E('✋',14,66,.26,'hands','--pd:.3s')+E('🤚',86,66,.26,'hands','--pd:.45s')+'<div class="cin">ABSOLUTE CINEMA<small>'+esc(t.identifier)+' · Ready for review</small></div>'},
-  sahur:{r:['#2b1a5e','#0b1440'],rain:['🪵','🥁','🌙'],hits:[.3,2.8],
-    top:t=>t.identifier,bot:()=>'',
-    art:()=>E('🪵',46,52,.4,'log')+E('🏏',70,50,.24,'bat')+
-      '<div class="mt bot" style="opacity:1;animation:none;font-size:.075em;white-space:nowrap">'+['TUNG','TUNG','TUNG','TUNG','TUNG','TUNG','SAHUR'].map((w,i)=>'<span class="tw" style="--pd:'+(i<6?.3+i*.4:2.8)+'s">'+w+'</span>').join('')+'</div>'},
-  ham:{r:['#e6e6e6','#d0d0d0'],rain:['🐹'],calm:true,cap:'plain',
-    top:()=>'',bot:()=>'hampter',bd:'.9s',
-    art:t=>E('🐹',50,46,.09,'pop','--pd:.3s')+'<div class="mt plain" style="top:auto;bottom:4%;font-size:.035em;color:#888;animation:mtin .3s 2.2s forwards">(lukkede '+esc(t.identifier)+')</div>'},
-  bro:{r:['#22222c','#0c0c12'],rain:['🧏‍♂️','🤫'],cap:'tt',
-    top:t=>'bro lukkede '+t.identifier,bot:()=>'før standup 🧏‍♂️',bd:'1.4s',
-    art:()=>E('🧏‍♂️',50,54,.5,'slowz')}
+  pipi:{r:['#ffc8e2','#ff8fc2'],rain:['🐣','🎀'],
+    top:()=>'lalala pipipi',bot:t=>t.identifier,bd:'2.3s',
+    art:()=>E('🐣',50,55,.46,'lookup')},
+  tempura:{r:['#ffb85c','#e8862a'],rain:['🍤','🐈'],
+    top:()=>'about to lose my tempura',bot:t=>'nvm, '+t.identifier+' lukket',bd:'1.5s',
+    art:()=>E('🍽️',50,72,.36,'pop')+E('<span class="wob" style="display:inline-block">🍤</span>',50,55,.32,'pop','--pd:.2s')+E('🐱',58,44,.12,'pop','--pd:.5s')},
+  doom:{r:['#444','#111'],rain:['😿','💧'],
+    top:()=>'…',bot:t=>'af glæde. '+t.identifier+' færdig',bd:'1.8s',
+    art:()=>E('😿',50,52,.5,'pop')+E('💧',38,52,.08,'tear')+E('💧',62,54,.08,'tear','animation-delay:.5s')},
+  y17:{r:['#ff00cc','#3333ff'],rain:['🌀','💯','👌'],
+    top:()=>'2027 is the new 2017',bot:t=>t.identifier+' lukket 👌💯',
+    art:()=>E('<span class="fs">🌀</span>',50,54,.42,'pop')+E('💯',18,30,.14,'pop','--pd:.4s')+E('👌',82,30,.14,'pop','--pd:.6s')},
+  chess:{r:['#769656','#4b6b35'],rain:['♟️','😈'],hits:[1.6],
+    top:()=>'',bot:t=>t.identifier+' er lukket',bd:'2s',
+    art:()=>E('🤖',50,58,.4,'bot1')+E('😈',50,58,.4,'bot2')+'<div class="bub a">Godt spillet! 🙂</div><div class="bub b">Det var MIG der lukkede det.</div>'}
 };
 const kick=t=>sweep(t,150,40,.28,'sine',.6);
 const MSFX={
-  oiia(){for(let i=0;i<10;i++){sweep(.2+i*.32,500,1300,.14,'triangle',.2);sweep(.34+i*.32,1300,450,.16,'triangle',.2)}},
-  pedro(){const n=[220,220,262,294,220,196,262,220];for(let i=0;i<10;i++){kick(i*.47);blip(i*.47+.23,n[i%8],.18,'square',.08)}},
-  moai(){[.3,1.6].forEach(t=>{sweep(t,95,32,1.3,'sine',.9);noise(t,.5,'lowpass',220,.8)})},
-  pipe(){const clang=(t,g)=>{[523,1311,2157,3183,4410,5620].forEach((f,i)=>blip(t,f,1.7-i*.22,'sine',g/(i+1)));noise(t,.06,'highpass',3000,g*1.4)};clang(.85,.4);clang(1.15,.16);clang(1.23,.07)},
-  crab(){const n=[440,523,659,523];for(let b=0;b<8;b++){kick(b*.43);for(let k=0;k<4;k++)blip(b*.43+k*.107,n[k]*(b%4===3?.89:1),.1,'sawtooth',.05)}},
-  cinema(){noise(0,.9,'lowpass',180,.25);[98,147,196,247,294].forEach(f=>blip(.9,f,1.5,'sawtooth',.06));noise(.9,.6,'lowpass',300,.7)},
-  sahur(){for(let i=0;i<6;i++){const t=.3+i*.4;blip(t,820,.08,'sine',.4);noise(t,.05,'bandpass',1800,.4)}[196,247,294].forEach(f=>blip(2.8,f,1,'triangle',.18));kick(2.8)},
-  ham(){sweep(.9,1800,2700,.12,'sine',.1)},
-  bro(){const cow=t=>{blip(t,540,.22,'square',.05);blip(t,800,.22,'square',.04)};[0,.8,1.6,2.4].forEach(t=>{sweep(.3+t,120,38,.6,'sine',.6);[0,.2,.4,.55,.7].forEach(d=>cow(.3+t+d))})}
+  pipi(){[523,587,659,1047,1047,1047].forEach((f,i)=>blip(.3+i*.28,f,.2,i<3?'triangle':'sine',.16))},
+  tempura(){noise(0,1.2,'highpass',3500,.12);fanfare(1.4)},
+  doom(){[392,370,349,330].forEach((f,i)=>blip(.2+i*.32,f,.4,'sawtooth',.08));blip(1.8,1568,.4,'sine',.25);fanfare(1.9)},
+  y17(){for(let i=0;i<8;i++){kick(i*.4);blip(i*.4+.2,[659,784,880,784][i%4],.15,'square',.07)}fanfare(.8)},
+  chess(){blip(.2,880,.15,'sine',.15);blip(.4,1047,.2,'sine',.15);sweep(1.5,400,60,.6,'sawtooth',.15);noise(1.6,.5,'lowpass',200,.6);[110,104,98].forEach((f,i)=>blip(1.7+i*.25,f,.4,'square',.08))}
 };
 function sweep(at,f1,f2,dur,type,gain){if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.02)}
 function hit(){const p=$('party');p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit')}
