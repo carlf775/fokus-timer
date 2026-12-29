@@ -28,7 +28,7 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"cv01","ss03";overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
-main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2.2vh,16px);text-align:center;cursor:pointer;touch-action:manipulation;
+main{position:fixed;inset:0;-webkit-touch-callout:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2.2vh,16px);text-align:center;cursor:pointer;touch-action:manipulation;
  padding:max(12px,env(safe-area-inset-top)) max(44px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
  background:radial-gradient(ellipse 60% 70% at 50% 42%,light-dark(rgba(113,112,255,.22),rgba(113,112,255,.30)),transparent 72%),
   radial-gradient(ellipse 50% 60% at 85% 100%,light-dark(rgba(94,106,210,.14),rgba(76,90,220,.22)),transparent 70%),
@@ -42,6 +42,9 @@ svg{flex:none;display:block}
 #time{font:500 clamp(88px,min(27vw,50vh),460px)/.92 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.055em;white-space:nowrap;transition:opacity .35s,transform .12s,color .35s;margin:0 0 2px}
 body:not(.running) #time{opacity:.42}
 #time.bump{transform:scale(.975)}
+#time.hold{transform:scale(.9);opacity:.6;transition:transform .6s ease-in,opacity .6s ease-in}
+#time.zap{animation:zap .45s ease-out}
+@keyframes zap{0%{transform:scale(1.06);color:var(--acc2)}}
 #prog{width:min(72vw,820px);height:3px;border-radius:2px;background:var(--line);overflow:hidden}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s linear}
 #taps{display:flex;gap:7px;align-items:center;height:10px;opacity:0;transition:opacity .2s}
@@ -388,7 +391,8 @@ async function lock(){
   try{if(!wl&&navigator.wakeLock&&!document.hidden){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}
   if(!wl){const v=$('nosleep');if(v&&v.paused)v.play().catch(()=>{})}
 }
-function setDur(sec){sec=Math.max(60,Math.min(5*3600,sec));stopRing();const el=S.dur-left();S.dur=sec;if(S.run)S.end=Date.now()+Math.max(1,sec-el)*1000;else S.left=sec;save();draw()}
+function restart(){stopRing();S.left=S.dur;if(S.run)S.end=Date.now()+S.dur*1000;save();draw()}
+function setDur(sec){sec=Math.max(60,Math.min(5*3600,sec));S.dur=sec;restart()}
 function finish(){bank();S.since=0;S.run=false;S.left=0;save();document.body.classList.add('ring');note('Tiden er gået · tryk for at stoppe');beep();let n=0;beepT=setInterval(()=>{beep();if(++n>=10)clearInterval(beepT)},1500);draw();if(S.sel)logTime(S.sel,'timeren løb ud')}
 function stopRing(){if(!document.body.classList.contains('ring'))return;document.body.classList.remove('ring');clearInterval(beepT);lock(false);S.left=S.dur;draw()}
 
@@ -566,7 +570,15 @@ $('keyF').addEventListener('submit',async e=>{e.preventDefault();const k=$('keyI
 /* ---------- Events ---------- */
 $('dur').innerHTML=PRESETS.map(m=>'<button data-m="'+m+'">'+m+' min</button>').join('');
 $('dur').addEventListener('click',e=>{e.stopPropagation();lock();if(LD.dataset.dragged)return;const b=e.target.closest('button');if(b){setDur(+b.dataset.m*60);setTimeout(()=>openL(false),200)}});
-$('main').addEventListener('click',tap);
+// hold inde = start forfra
+{let ht=0,hx=0,hy=0,held=false;const M=$('main'),T=$('time');
+const cancel=()=>{clearTimeout(ht);ht=0;T.classList.remove('hold')};
+M.addEventListener('pointerdown',e=>{if(e.target.closest('#ledge,#edge'))return;held=false;hx=e.clientX;hy=e.clientY;T.classList.add('hold');
+  ht=setTimeout(()=>{ht=0;held=true;T.classList.remove('hold');restart();tapN=0;showTaps(0);T.classList.remove('zap');void T.offsetWidth;T.classList.add('zap');try{navigator.vibrate?.(30)}catch(_){}note('Startet forfra')},600)});
+M.addEventListener('pointermove',e=>{if(ht&&Math.hypot(e.clientX-hx,e.clientY-hy)>12)cancel()});
+['pointerup','pointercancel','pointerleave'].forEach(t=>M.addEventListener(t,cancel));
+M.addEventListener('contextmenu',e=>e.preventDefault());
+M.addEventListener('click',e=>{if(held){held=false;return}tap()});}
 $('list').addEventListener('click',e=>{if(D.dataset.dragged)return;const b=e.target.closest('button[data-id]');if(b){select(b.dataset.id);setTimeout(()=>openD(false),180)}});
 $('refresh').onclick=fetchTasks;
 $('party').onclick=closeParty;
