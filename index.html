@@ -123,7 +123,7 @@ body.lopen #ldrawer{transform:none}
 /* alarm */
 body.ring #time{opacity:1;color:var(--acc2);animation:pulse .9s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scale(1.04);text-shadow:0 0 40px rgba(113,112,255,.6)}}
-#nosleep{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
+#nosleep{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0}
 /* fejring */
 #party{position:fixed;inset:0;display:none;place-items:center;z-index:9;overflow:hidden;text-align:center;color:#fff;background:#120427}
 #party.show{display:grid}
@@ -387,10 +387,17 @@ function draw(){
 function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 function tone(notes,gap,type){if(!ac)return;const t=ac.currentTime;notes.forEach((f,i)=>{const o=t+i*gap,g=ac.createGain(),os=ac.createOscillator();os.type=type||'sine';os.frequency.value=f;os.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,o);g.gain.exponentialRampToValueAtTime(.3,o+.015);g.gain.exponentialRampToValueAtTime(.0001,o+gap*1.8);os.start(o);os.stop(o+gap*1.9)})}
 const beep=()=>tone([988,1319,988,1319],.18);
+let vidReady=false;
+function vid(){const v=$('nosleep');if(!v)return null;
+  if(!vidReady){vidReady=true;try{const s=v.getAttribute('src'),bin=atob(s.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.addEventListener('pause',()=>{if(!document.hidden)setTimeout(()=>v.play().catch(()=>{}),300)})}catch(e){}}
+  return v}
 async function lock(){
-  try{if(!wl&&navigator.wakeLock&&!document.hidden){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}
-  if(!wl){const v=$('nosleep');if(v&&v.paused)v.play().catch(()=>{})}
+  if(document.hidden)return;
+  try{if(!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;if(!document.hidden)setTimeout(lock,500)})}}catch(e){wl=null}
+  const v=vid();if(v&&v.paused)v.play().catch(()=>{});
 }
+setInterval(lock,15000);
 function restart(){stopRing();S.left=S.dur;if(S.run)S.end=Date.now()+S.dur*1000;save();draw()}
 function setDur(sec){sec=Math.max(60,Math.min(5*3600,sec));S.dur=sec;restart()}
 function finish(){bank();S.since=0;S.run=false;S.left=0;save();document.body.classList.add('ring');note('Tiden er gået · tryk for at stoppe');beep();let n=0;beepT=setInterval(()=>{beep();if(++n>=10)clearInterval(beepT)},1500);draw();if(S.sel)logTime(S.sel,'timeren løb ud')}
