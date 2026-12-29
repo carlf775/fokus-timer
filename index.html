@@ -168,6 +168,24 @@ body.ring #time{opacity:1;color:var(--acc2);animation:pulse .9s ease-in-out infi
 .bob{animation:mbob 1.2s ease-in-out infinite alternate}
 @keyframes mbob{from{translate:0 -2%}to{translate:0 2%}}
 .pop.bob{animation:mpop .4s cubic-bezier(.2,1.8,.4,1) var(--pd,0s) forwards,mbob 1.2s ease-in-out .4s infinite alternate}
+/* meme-videoer */
+#mv{flex:none;border-top:1px solid var(--line);padding:10px 16px;font-size:12px;color:var(--ink2)}
+#mv .mvh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#mv .mvh b{flex:1;font-weight:500;color:var(--ink)}
+#mv .mvb{display:flex;gap:6px}
+#mv .mvb>*{flex:1;height:30px;display:grid;place-items:center;border-radius:7px;border:1px solid var(--line);background:var(--bg2,transparent);color:var(--ink);font:500 12px Inter,sans-serif;cursor:pointer}
+#mvList{list-style:none;margin:8px 0 0;padding:0;max-height:120px;overflow:auto}
+#mvList li{display:flex;align-items:center;gap:6px;padding:4px 0}
+#mvList li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mvList button{border:0;background:none;color:var(--ink2);font-size:14px;cursor:pointer;padding:2px 6px}
+#meme.m-vid{width:auto;height:auto;background:#000;font-size:16px}
+#meme.m-vid video{display:block;max-width:84vw;max-height:70vh;min-height:40vh}
+#meme.m-vid iframe{display:block;border:0;height:70vh;width:calc(70vh*9/16 + 4px)}
+#meme.m-vid .snd{position:absolute;right:8px;top:8px;font:600 11px/1 Inter,sans-serif;color:#fff;background:rgba(0,0,0,.6);padding:6px 9px;border-radius:10px;pointer-events:none}
+/* rigtige memes */
+#meme.m-real{width:auto;height:auto;background:#000;font-size:16px}
+#meme.m-real img{display:block;max-width:84vw;max-height:62vh;min-width:200px;object-fit:contain}
+#meme.m-real .src{position:absolute;left:8px;bottom:8px;font:600 11px/1 Inter,sans-serif;color:#fff;background:rgba(0,0,0,.6);padding:5px 8px;border-radius:10px}
 /* tempura */
 .m-tempura .ma{background:radial-gradient(circle at 50% 70%,#fff1d6,#ffb85c 70%)}
 .wob{animation:twob .5s ease-in-out infinite alternate}
@@ -260,6 +278,9 @@ window.claude={use:async w=>w==='mcp'&&getKey()?mcp:null};
   <div class="bar"><h2>Mine issues <span id="cnt"></span></h2><button class="ghost" id="refresh" title="Hent igen" aria-label="Hent igen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg></button><button class="ghost" id="close" aria-label="Luk"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
   <ul id="list"><li class="msg">Henter issues fra Linear…</li></ul>
   <div id="theme"><button id="keyBtn" type="button">Linear-nøgle</button><span></span><div id="seg" role="group" aria-label="Udseende"><button data-t="auto">Auto</button><button data-t="light">Lys</button><button data-t="dark">Mørk</button></div></div>
+  <div id="mv"><div class="mvh"><b>Meme-videoer</b><span id="mvN"></span></div>
+    <div class="mvb"><label>+ Fra Fotos<input type="file" id="mvFile" accept="video/*" multiple hidden></label><button id="mvLink" type="button">+ TikTok/Reels-link</button></div>
+    <ul id="mvList"></ul></div>
 </aside>
 <video id="nosleep" muted playsinline loop preload="auto" src="data:video/mp4;base64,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X21lPTEgdHJlbGxpcz0xIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAADmWIhAW///8PRQABT3+AARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcAAAAGQZo4CvqAARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAc="></video>
 <div id="keyv" role="dialog" aria-modal="true" aria-labelledby="keyT"><form id="keyF" autocomplete="off">
@@ -271,7 +292,7 @@ window.claude={use:async w=>w==='mcp'&&getKey()?mcp:null};
   <div class="row"><button type="submit">Forbind</button><button type="button" id="keyX">Annullér</button><span style="flex:1"></span><button type="button" id="keyDel">Fjern nøgle</button></div>
   <small>Fokus · fuldskærms-timer til dine Linear-issues</small>
 </form></div>
-<div id="party" role="alert"><div id="rays"></div><canvas id="cv"></canvas><div id="flash"></div><div id="stage"><div id="meme"></div><h1 id="big"></h1><div id="sub"></div><p id="pTxt"></p><small id="pCount"></small></div></div>
+<div id="party" role="alert"><div id="rays"></div><canvas id="cv"></canvas><div id="flash"></div><video id="mvid" playsinline preload="auto" style="display:none"></video><div id="stage"><div id="meme"></div><h1 id="big"></h1><div id="sub"></div><p id="pTxt"></p><small id="pCount"></small></div></div>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -495,7 +516,102 @@ const MSFX={
 function sweep(at,f1,f2,dur,type,gain){if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.02)}
 function hit(){const p=$('party');p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit')}
 
+/* ---------- Meme-videoer (gemt lokalt på enheden) ---------- */
+const LKEY=K+'-links';
+let vids=[],vUrls={},nextVid=null,lastVid='';
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('fokus-memes',1);r.onupgradeneeded=()=>r.result.createObjectStore('vids',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function idbDo(mode,fn){const db=await idb();return new Promise((ok,no)=>{const tx=db.transaction('vids',mode),st=tx.objectStore('vids'),r=fn(st);tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>no(tx.error)})}
+function links(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}}
+function saveLinks(l){try{localStorage.setItem(LKEY,JSON.stringify(l))}catch(e){}}
+async function loadVids(){
+  let files=[];try{files=await idbDo('readonly',st=>st.getAll())||[]}catch(e){}
+  vids=[...files.map(f=>({id:f.id,kind:'file',name:f.name,blob:f.blob})),...links()];drawVids()}
+function drawVids(){
+  $('mvN').textContent=vids.length?vids.length+' stk':'';
+  $('mvList').innerHTML=vids.map(v=>'<li><span>'+(v.kind==='file'?'🎞 ':v.kind==='tt'?'♪ TikTok · ':'◎ Reels · ')+esc(v.name)+'</span><button data-play="'+esc(v.id)+'" aria-label="Afspil">▶</button><button data-del="'+esc(v.id)+'" aria-label="Fjern">✕</button></li>').join('')||'<li><span>Gem en meme-video fra TikTok eller Reels på telefonen, og tilføj den her.</span></li>'}
+$('mvFile').addEventListener('change',async e=>{
+  const fs=[...e.target.files];e.target.value='';
+  for(const f of fs){const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{await idbDo('readwrite',st=>st.put({id,name:f.name.replace(/\.[^.]+$/,''),blob:f}))}catch(err){note('Kunne ikke gemme videoen')}}
+  await loadVids();if(fs.length)note(fs.length+' video'+(fs.length>1?'er':'')+' tilføjet')});
+async function parseLink(u){
+  u=(u||'').trim();if(!u)return null;
+  let m=u.match(/instagram\.com\/(?:reels?|p)\/([\w-]+)/i);
+  if(m)return{id:'ig'+m[1],kind:'ig',ref:m[1],name:m[1]};
+  m=u.match(/tiktok\.com\/.*\/video\/(\d+)/i)||u.match(/tiktok\.com\/(?:embed\/v2|player\/v1)\/(\d+)/i);
+  if(!m&&/tiktok\.com/i.test(u)){try{const r=await fetch('https://www.tiktok.com/oembed?url='+encodeURIComponent(u));const d=await r.json();if(d.embed_product_id)m=[0,d.embed_product_id]}catch(e){}}
+  if(m){let name=m[1];try{const r=await fetch('https://www.tiktok.com/oembed?url='+encodeURIComponent('https://www.tiktok.com/video/'+m[1]));const d=await r.json();if(d.title)name=d.title.slice(0,60)}catch(e){}
+    return{id:'tt'+m[1],kind:'tt',ref:m[1],name}}
+  return null}
+$('mvLink').addEventListener('click',async()=>{
+  const u=prompt('Indsæt et link til en TikTok- eller Instagram Reels-video');if(!u)return;
+  const v=await parseLink(u);if(!v){note('Det link kunne jeg ikke bruge');return}
+  const l=links().filter(x=>x.id!==v.id);l.push(v);saveLinks(l);await loadVids();note('Video tilføjet')});
+$('mvList').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del]'),pl=e.target.closest('[data-play]');
+  if(d){const id=d.dataset.del;if(id[0]==='f'){try{await idbDo('readwrite',st=>st.delete(id))}catch(err){}if(vUrls[id]){URL.revokeObjectURL(vUrls[id]);delete vUrls[id]}}else saveLinks(links().filter(x=>x.id!==id));await loadVids()}
+  if(pl){const v=vids.find(x=>x.id===pl.dataset.play);if(v){openD&&openD(false);armVid(v);celebrate({id:'test',identifier:'TEST',title:'Forhåndsvisning af meme-video'})}}});
+function vUrl(v){return vUrls[v.id]||(vUrls[v.id]=URL.createObjectURL(v.blob))}
+function pickVid(){if(!vids.length)return null;let c=vids.filter(v=>v.id!==lastVid);if(!c.length)c=vids;return c[Math.random()*c.length|0]}
+/* Kaldes direkte i 5. tryk, så iPhone tillader lyd */
+function armVid(v){
+  nextVid=v||pickVid();if(!nextVid||nextVid.kind!=='file')return;
+  const mv=$('mvid');mv.src=vUrl(nextVid);mv.muted=false;mv.currentTime=0;
+  const pr=mv.play();if(pr)pr.then(()=>{if(!$('party').classList.contains('show'))mv.pause()}).catch(()=>{})}
+function playVid(t){
+  const v=nextVid;nextVid=null;if(!v)return false;lastVid=v.id;
+  const p=$('party'),mm=$('meme'),tt=S.tot[t.id]||0,mv=$('mvid');
+  mm.className='m-vid';mm.innerHTML='';
+  if(v.kind==='file'){mv.style.display='block';mm.appendChild(mv);mv.currentTime=0;mv.muted=false;
+    mv.play().catch(()=>{mv.muted=true;mv.play().catch(()=>{});mm.insertAdjacentHTML('beforeend','<span class="snd">🔇 Tryk på videoen for lyd</span>')});
+    mv.onended=()=>setTimeout(closeParty,700)}
+  else if(v.kind==='tt')mm.innerHTML='<iframe allow="autoplay; encrypted-media; fullscreen" src="https://www.tiktok.com/player/v1/'+v.ref+'?autoplay=1&controls=1&music_info=0&description=0&rel=0"></iframe>';
+  else mm.innerHTML='<iframe allow="autoplay; encrypted-media" src="https://www.instagram.com/reel/'+v.ref+'/embed/"></iframe>';
+  p.style.setProperty('--r1','#ff2d78');p.style.setProperty('--r2','#7b2cff');
+  $('pTxt').innerHTML='<b>'+esc(t.identifier)+'</b> er i Ready for review · '+esc(t.title);
+  $('pCount').textContent=(S.count===1?'Første issue i dag':S.count+' issues i dag')+(tt>=60?' · '+mins(tt)+' logget':'');
+  p.className='';void p.offsetWidth;p.className='meme show';
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)memeScene({r:[],rain:[],hits:[.3]});
+  clearTimeout(p._t);p._t=setTimeout(closeParty,v.kind==='file'&&mv.duration?mv.duration*1000+2500:60000);
+  return true}
+addEventListener('message',e=>{const d=e.data;if(d&&d['x-tiktok-player']&&d.type==='onStateChange'&&d.value===0)setTimeout(closeParty,700)});
+loadVids();
+/* Rigtige memes: aktuelle opslag fra Reddit via meme-api.com, hentes på forhånd */
+const MEME_SUBS='memes+dankmemes+ProgrammerHumor';
+let memeQ=[],memeLoading=false;
+const seenKey=K+'-seen';
+function seen(){try{return JSON.parse(localStorage.getItem(seenKey)||'[]')}catch(e){return[]}}
+function preload(m){if(m&&!m.img){m.img=new Image();m.img.decoding='async';m.img.src=m.url}}
+async function loadMemes(){
+  if(memeLoading||memeQ.length>=6)return;memeLoading=true;
+  try{const r=await fetch('https://meme-api.com/gimme/'+MEME_SUBS+'/50');const d=await r.json();const old=new Set(seen()),have=new Set(memeQ.map(m=>m.url));
+    const fresh=(d.memes||[]).filter(m=>!m.nsfw&&!m.spoiler&&m.ups>=150&&/\.(jpe?g|png|gif|webp)$/i.test(m.url)&&!old.has(m.url)&&!have.has(m.url))
+      .sort((a,b)=>b.ups-a.ups).slice(0,20).sort(()=>Math.random()-.5);
+    memeQ.push(...fresh);preload(memeQ[0]);preload(memeQ[1])}catch(e){}
+  memeLoading=false}
+function realMeme(){
+  while(memeQ.length){const m=memeQ[0];if(m.img&&m.img.complete&&m.img.naturalWidth>0){memeQ.shift();
+      try{localStorage.setItem(seenKey,JSON.stringify([...seen(),m.url].slice(-300)))}catch(e){}
+      preload(memeQ[0]);preload(memeQ[1]);if(memeQ.length<5)loadMemes();return m}
+    if(m.img&&m.img.complete){memeQ.shift();continue}break}
+  loadMemes();return null}
+setTimeout(loadMemes,1500);
+const REAL={r:['#ff2d78','#7b2cff'],rain:[]};
+const kU=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n;
 function celebrate(t,force){
+  if(!force&&(nextVid||vids.length)){if(!nextVid)nextVid=pickVid();if(playVid(t))return}
+  const R=!force&&realMeme();
+  if(R){const p=$('party'),tt=S.tot[t.id]||0,mm=$('meme');
+    mm.className='m-real';mm.innerHTML='';mm.appendChild(R.img);
+    mm.insertAdjacentHTML('beforeend','<span class="src">r/'+esc(R.subreddit)+' · ▲ '+kU(R.ups)+'</span>');
+    R.img.alt=R.title||'meme';
+    p.style.setProperty('--r1',REAL.r[0]);p.style.setProperty('--r2',REAL.r[1]);
+    $('pTxt').innerHTML='<b>'+esc(t.identifier)+'</b> er i Ready for review · '+esc(t.title);
+    $('pCount').textContent=(S.count===1?'Første issue i dag':S.count+' issues i dag')+(tt>=60?' · '+mins(tt)+' logget':'');
+    p.className='';void p.offsetWidth;p.className='meme show';
+    audio();fanfare(.35);kick(.35);
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)memeScene(REAL);
+    clearTimeout(p._t);p._t=setTimeout(closeParty,9000);return}
   const keys=Object.keys(MEMES);let v=force;
   if(!v)do v=keys[Math.random()*keys.length|0];while(v===celebrate.last&&keys.length>1);
   celebrate.last=v;
@@ -511,7 +627,7 @@ function celebrate(t,force){
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)memeScene(M);
   clearTimeout(p._t);p._t=setTimeout(closeParty,7000);
 }
-function closeParty(){$('party').className='';$('meme').innerHTML='';cancelAnimationFrame(anim);anim=0}
+function closeParty(){const mv=$('mvid');mv.pause();mv.onended=null;mv.style.display='none';document.body.appendChild(mv);$('party').className='';$('meme').innerHTML='';cancelAnimationFrame(anim);anim=0}
 
 function scene(v){
   cancelAnimationFrame(anim);
@@ -599,7 +715,7 @@ function memeScene(M){
   const conf=[],drops=[],flames=[];
   const COLS=['#ff2d78','#ffd60a','#30d158','#0a84ff','#bf5af2','#ff9500','#fff'];
   const burst=(n,cx,cy,spd)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(.3+Math.random())*spd;conf.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-spd*.6,r:Math.random()*6,vr:(Math.random()-.5)*12,w:(5+Math.random()*7)*r,c:COLS[i%COLS.length]})}};
-  for(let i=0;i<46;i++)drops.push({x:Math.random()*W,y:-Math.random()*H*1.6-U*.1,vy:H*(.25+Math.random()*.35),a:Math.random()*6,va:(Math.random()-.5)*3,s:U*(.06+Math.random()*.06),ch:M.rain[i%M.rain.length]});
+  for(let i=0;i<(M.rain.length?46:0);i++)drops.push({x:Math.random()*W,y:-Math.random()*H*1.6-U*.1,vy:H*(.25+Math.random()*.35),a:Math.random()*6,va:(Math.random()-.5)*3,s:U*(.06+Math.random()*.06),ch:M.rain[i%M.rain.length]});
   (M.hits||[.45]).forEach((h,i)=>setTimeout(()=>{hit();if(M.calm)return;if(i===0){burst(110,W*.15,H*.9,H*1.2);burst(110,W*.85,H*.9,H*1.2)}else burst(160,W/2,H*.4,H*1.1)},h*1000));
   if(!M.calm&&!(M.hits&&M.hits.length>1))setTimeout(()=>burst(160,W/2,H*.4,H*1.1),1700);
   let last=performance.now(),t0=last;
@@ -632,7 +748,7 @@ function tap(){
   showTaps(tapN);
   if(tapN>=5){tapN=0;showTaps(0);
     if(!cur()){note('Vælg et issue først');return}
-    markDone()}
+    armVid();markDone()}
   clearTimeout(tapTO);tapTO=setTimeout(()=>{tapN=0;showTaps(0)},500);
 }
 
@@ -692,7 +808,7 @@ M.addEventListener('contextmenu',e=>e.preventDefault());
 M.addEventListener('click',e=>{if(held){held=false;return}tap()});}
 $('list').addEventListener('click',e=>{if(D.dataset.dragged)return;const b=e.target.closest('button[data-id]');if(b){select(b.dataset.id);setTimeout(()=>openD(false),180)}});
 $('refresh').onclick=fetchTasks;
-$('party').onclick=closeParty;
+$('party').onclick=e=>{const mv=$('mvid');if(e.target===mv&&mv.muted){mv.muted=false;const s=$('meme').querySelector('.snd');if(s)s.remove();return}closeParty()};
 document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tap()}if(e.key==='i')openD(!document.body.classList.contains('open'));if(e.key==='m')openL(!document.body.classList.contains('lopen'));if(e.key==='Escape'){openD(false);openL(false)}if(e.key==='r')reset()});
 document.addEventListener('pointerdown',()=>lock(),{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bank();save()}else{wl=null;lock();if(mcp)fetchTasks()}});
