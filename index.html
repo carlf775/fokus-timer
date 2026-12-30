@@ -590,6 +590,8 @@ function playVid(t){
   if(v.kind==='file'){mv.style.display='block';mm.appendChild(mv);mv.currentTime=0;mv.muted=false;
     mv.play().catch(()=>{mv.muted=true;mv.play().catch(()=>{});mm.insertAdjacentHTML('beforeend','<span class="snd">🔇 Tryk på videoen for lyd</span>')});
     mv.onended=()=>setTimeout(closeParty,700)}
+  else if(v.kind==='yt'){mm.innerHTML='<iframe allow="autoplay; encrypted-media; picture-in-picture" src="https://www.youtube-nocookie.com/embed/'+v.ref+'?autoplay=1&mute=1&playsinline=1&controls=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'"></iframe>';
+    const f=mm.querySelector('iframe');f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(e){}}}
   else if(v.kind==='tt')mm.innerHTML='<iframe allow="autoplay; encrypted-media; fullscreen" src="https://www.tiktok.com/player/v1/'+v.ref+'?autoplay=1&controls=1&music_info=0&description=0&rel=0"></iframe>';
   else mm.innerHTML='<iframe allow="autoplay; encrypted-media" src="https://www.instagram.com/reel/'+v.ref+'/embed/"></iframe>';
   p.style.setProperty('--r1','#ff2d78');p.style.setProperty('--r2','#7b2cff');
@@ -599,6 +601,8 @@ function playVid(t){
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)memeScene({r:[],rain:[],hits:[.3]});
   clearTimeout(p._t);p._t=setTimeout(closeParty,v.kind==='file'&&mv.duration?mv.duration*1000+2500:60000);
   return true}
+addEventListener('message',e=>{if(!/youtube(-nocookie)?\.com$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
+  if(d&&d.info&&d.info.playerState===0&&$('party').classList.contains('show'))setTimeout(closeParty,700)});
 addEventListener('message',e=>{const d=e.data;if(d&&d['x-tiktok-player']&&d.type==='onStateChange'&&d.value===0)setTimeout(closeParty,700)});
 loadVids();
 /* Rigtige memes: aktuelle opslag fra Reddit via meme-api.com, hentes på forhånd */
@@ -623,8 +627,18 @@ function realMeme(){
 setTimeout(loadMemes,1500);
 const REAL={r:['#ff2d78','#7b2cff'],rain:[]};
 const kU=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n;
+/* Trending meme-Shorts (dec. 2026), afspillet med YouTubes egen afspiller */
+const TREND=[
+  {ref:'Qi9zMpovu6Y',name:'Huss huss huss'},{ref:'HiRk3f9llRg',name:'Huss huss huss'},{ref:'C3RxgwkkGVA',name:'Huss huss huss funk'},
+  {ref:'UWyoyPOwMbM',name:'Lalala pipipi'},{ref:'HU7V17LLw1c',name:'Lalala pipipi'},
+  {ref:'gRSsvOMzF9Y',name:'About to lose my tempura'},{ref:'XVbg3Ijc9lk',name:'About to lose my tempura'}
+].map(v=>({...v,id:'yt'+v.ref,kind:'yt'}));
+function pickTrend(){const k=K+'-yt';let last=[];try{last=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+  let c=TREND.filter(v=>!last.includes(v.id));if(!c.length){c=TREND.filter(v=>v.id!==last[last.length-1]);last=[]}
+  const v=c[Math.random()*c.length|0];try{localStorage.setItem(k,JSON.stringify([...last,v.id].slice(-(TREND.length-1))))}catch(e){}return v}
 function celebrate(t,force){
   if(!force&&(nextVid||vids.length)){if(!nextVid)nextVid=pickVid();if(playVid(t))return}
+  if(!force&&navigator.onLine&&Math.random()<.85){nextVid=pickTrend();audio();fanfare(.2);if(playVid(t))return}
   const R=!force&&Math.random()<.2&&realMeme();
   if(R){const p=$('party'),tt=S.tot[t.id]||0,mm=$('meme');
     mm.className='m-real';mm.innerHTML='';mm.appendChild(R.img);
