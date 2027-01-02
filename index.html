@@ -624,7 +624,7 @@ function realMeme(){
       preload(memeQ[0]);preload(memeQ[1]);if(memeQ.length<5)loadMemes();return m}
     if(m.img&&m.img.complete){memeQ.shift();continue}break}
   loadMemes();return null}
-setTimeout(loadMemes,1500);
+
 const REAL={r:['#ff2d78','#7b2cff'],rain:[]};
 const kU=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n;
 /* Trending meme-Shorts (dec. 2026), afspillet med YouTubes egen afspiller */
@@ -636,35 +636,27 @@ const TREND=[
 function pickTrend(){const k=K+'-yt';let last=[];try{last=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
   let c=TREND.filter(v=>!last.includes(v.id));if(!c.length){c=TREND.filter(v=>v.id!==last[last.length-1]);last=[]}
   const v=c[Math.random()*c.length|0];try{localStorage.setItem(k,JSON.stringify([...last,v.id].slice(-(TREND.length-1))))}catch(e){}return v}
+/* Bowling-fejring med tekster fra ugens memes */
+const CAP={
+  strike:t=>['HUSS HUSS HUSS!','Alle fester undtagen mig · '+t.identifier+' er lukket'],
+  boom:t=>['LALALA PIPIPI!',t.identifier+' er lukket'],
+  fire:t=>['TEMPURA!','About to lose my tempura… nvm, '+t.identifier+' er lukket'],
+  jackpot:t=>['GLÆDESTÅRER!','Mig da '+t.identifier+' blev lukket']
+};
 function celebrate(t,force){
   if(!force&&(nextVid||vids.length)){if(!nextVid)nextVid=pickVid();if(playVid(t))return}
-  if(!force&&navigator.onLine&&Math.random()<.85){nextVid=pickTrend();audio();fanfare(.2);if(playVid(t))return}
-  const R=!force&&Math.random()<.2&&realMeme();
-  if(R){const p=$('party'),tt=S.tot[t.id]||0,mm=$('meme');
-    mm.className='m-real';mm.innerHTML='';mm.appendChild(R.img);
-    mm.insertAdjacentHTML('beforeend','<span class="src">r/'+esc(R.subreddit)+' · ▲ '+kU(R.ups)+'</span>');
-    R.img.alt=R.title||'meme';
-    p.style.setProperty('--r1',REAL.r[0]);p.style.setProperty('--r2',REAL.r[1]);
-    $('pTxt').innerHTML='<b>'+esc(t.identifier)+'</b> er i Ready for review · '+esc(t.title);
-    $('pCount').textContent=(S.count===1?'Første issue i dag':S.count+' issues i dag')+(tt>=60?' · '+mins(tt)+' logget':'');
-    p.className='';void p.offsetWidth;p.className='meme show';
-    audio();fanfare(.35);kick(.35);
-    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)memeScene(REAL);
-    clearTimeout(p._t);p._t=setTimeout(closeParty,9000);return}
-  const keys=Object.keys(MEMES);let v=force;
+  const keys=Object.keys(PARTY);let v=PARTY[force]?force:null;
   if(!v)do v=keys[Math.random()*keys.length|0];while(v===celebrate.last&&keys.length>1);
   celebrate.last=v;
-  const M=MEMES[v],p=$('party'),tt=S.tot[t.id]||0,mm=$('meme');
-  const top=M.top(t),bot=M.bot(t);
-  mm.className='m-'+v;
-  mm.innerHTML='<div class="ma">'+M.art(t)+'</div>'+(top?'<div class="mt top '+(M.cap||'')+'">'+esc(top)+'</div>':'')+(bot?'<div class="mt bot '+(M.cap||'')+'" style="--bd:'+(M.bd||'1.1s')+'">'+esc(bot)+'</div>':'');
-  p.style.setProperty('--r1',M.r[0]);p.style.setProperty('--r2',M.r[1]);
+  const p=$('party'),tt=S.tot[t.id]||0,[w,sub]=(CAP[v]||(()=>[PARTY[v].word,PARTY[v].sub]))(t),k=Math.min(1,8.5/w.length);
+  $('meme').innerHTML='';$('big').textContent=w;$('sub').textContent=sub;
+  $('big').style.fontSize=k<1?'clamp(34px,min('+(17*k).toFixed(2)+'vw,'+(34*k).toFixed(2)+'vh),190px)':'';
   $('pTxt').innerHTML='<b>'+esc(t.identifier)+'</b> er i Ready for review · '+esc(t.title);
   $('pCount').textContent=(S.count===1?'Første issue i dag':S.count+' issues i dag')+(tt>=60?' · '+mins(tt)+' logget':'');
-  p.className='';void p.offsetWidth;p.className='meme show';
-  audio();MSFX[v]();
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)memeScene(M);
-  clearTimeout(p._t);p._t=setTimeout(closeParty,7000);
+  p.className='';void p.offsetWidth;p.className='v-'+v+' show';
+  audio();SFX[v]();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)scene(v);
+  clearTimeout(p._t);p._t=setTimeout(closeParty,5200);
 }
 function closeParty(){const mv=$('mvid');mv.pause();mv.onended=null;mv.style.display='none';document.body.appendChild(mv);$('party').className='';$('meme').innerHTML='';cancelAnimationFrame(anim);anim=0}
 
