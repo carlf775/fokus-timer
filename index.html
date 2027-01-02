@@ -261,7 +261,7 @@ const tools={
   async GetCurrentUser(){const d=await gql('{viewer{id}}');return{user:{id:d.viewer.id}}},
   async ListIssues(i){
     const names=i?.filter?.status?.$is||['Ready','In Progress'];
-    const d=await gql('query($n:[String!]){viewer{assignedIssues(first:100,filter:{state:{name:{in:$n}}}){nodes{id identifier title priority dueDate updatedAt state{name} project{name}}}}}',{n:names});
+    const d=await gql('query($n:[String!]){viewer{assignedIssues(first:100,orderBy:updatedAt,filter:{state:{name:{in:$n}}}){nodes{id identifier title priority dueDate updatedAt state{name} project{name}}}}}',{n:names});
     return{issues:d.viewer.assignedIssues.nodes.map(x=>({id:x.id,identifier:x.identifier,title:x.title,priority:PR[x.priority]||'None',status:x.state?.name,project:x.project,dueDate:x.dueDate,updatedAt:x.updatedAt}))};
   },
   async UpdateIssue(i){
@@ -325,7 +325,7 @@ const $=i=>document.getElementById(i);
 const PRESETS=[5,15,25,45,60,90];
 const K='fokus-v1';
 const PRIO={Urgent:1,High:2,Medium:3,Low:4};
-const READY='Ready',PROG='In Progress',REVIEW='Ready For Review';
+const READY='Ready',PROG='In Progress',REVIEW='Ready For Review',DONE='Done';
 let S={dur:25*60,left:25*60,end:0,run:false,sel:'',selInfo:null,since:0,acc:{},tot:{},doneIds:[],day:'',count:0};
 let tasks=[],mcp=null,me=null,ac=null,wl=null,beepT=null,busy=false,loaded=false;
 
@@ -397,16 +397,33 @@ function sortIssues(list){
 }
 async function fetchTasks(){
   if(!mcp){msg('Forbind til Linear for at se dine issues.');return}
+  if(fetchTasks.on)return;fetchTasks.on=true;
   $('refresh').disabled=true;
   try{
     if(!me){const u=payload(await mcp.callTool('Linear','GetCurrentUser',{}));me=u.user?.id||u.id}
     if(!me)throw new Error('ingen bruger');
     const r=payload(await mcp.callTool('Linear','ListIssues',{view:{type:'User',userId:me,facet:'assigned'},filter:{status:{$is:[READY,PROG]}},limit:50}));
-    tasks=sortIssues(r.issues||[]);loaded=true;
+    const fresh=sortIssues(r.issues||[]),gone=loaded?tasks.filter(x=>!S.doneIds.includes(x.id)&&!fresh.some(y=>y.id===x.id)):[];
+    tasks=fresh;loaded=true;
+    if(gone.length)checkExternalDone(gone);
     const c=cur();if(c&&tasks.includes(c))S.selInfo={...c};
     save();drawTasks();draw();
   }catch(e){msg('Kunne ikke hente fra Linear. Prøv igen med ↻.')}
-  $('refresh').disabled=false;
+  $('refresh').disabled=false;fetchTasks.on=false;
+}
+/* Flyttet til Done eller Ready For Review et andet sted (fx på computeren), mens appen er åben */
+async function checkExternalDone(list){
+  try{const r=payload(await mcp.callTool('Linear','ListIssues',{view:{type:'User',userId:me,facet:'assigned'},filter:{status:{$is:[DONE,REVIEW]}},orderBy:'updatedAt',limit:50}));
+    (r.issues||[]).filter(i=>list.some(t=>t.id===i.id)).forEach((i,k)=>setTimeout(()=>externalDone(list.find(t=>t.id===i.id),i.status),k*6000))}catch(e){}
+}
+function externalDone(t,st){
+  if(!t||S.doneIds.includes(t.id))return;
+  if(S.day!==today()){S.day=today();S.count=0}
+  S.count++;S.doneIds=[...S.doneIds,t.id].slice(-50);
+  if(t.id===S.sel){bank();logTime(t.id,'færdig');S.run=false;S.since=0;S.left=S.dur;lock(false);stopRing();S.sel='';S.selInfo=null}
+  tasks=tasks.filter(x=>x.id!==t.id);save();
+  celebrate(t);if(st===DONE&&$('party').classList.contains('show'))$('pTxt').innerHTML='<b>'+esc(t.identifier)+'</b> er Done · '+esc(t.title);
+  drawTasks();draw();
 }
 function msg(t){$('list').innerHTML='<li class="msg">'+esc(t)+'</li>'}
 function row(t){
@@ -846,7 +863,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){bank();sav
 addEventListener('pagehide',()=>{bank();save()});
 setInterval(()=>{if(S.run&&left()<=0)finish();else if(S.run)draw()},250);
 setInterval(()=>{if(S.run){bank();save();drawTasks()}},30000);
-setInterval(()=>{if(mcp&&!document.hidden)fetchTasks()},5*60*1000);
+setInterval(()=>{if(mcp&&!document.hidden&&!$('party').classList.contains('show'))fetchTasks()},30*1000);
 lock();
 
 function boot(d){
