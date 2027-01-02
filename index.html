@@ -414,7 +414,7 @@ async function fetchTasks(){
 /* Flyttet til Done eller Ready For Review et andet sted (fx på computeren), mens appen er åben */
 async function checkExternalDone(list){
   try{const r=payload(await mcp.callTool('Linear','ListIssues',{view:{type:'User',userId:me,facet:'assigned'},filter:{status:{$is:[DONE,REVIEW]}},orderBy:'updatedAt',limit:50}));
-    (r.issues||[]).filter(i=>list.some(t=>t.id===i.id)).forEach((i,k)=>setTimeout(()=>externalDone(list.find(t=>t.id===i.id),i.status),k*6000))}catch(e){}
+    (r.issues||[]).filter(i=>list.some(t=>t.id===i.id)).forEach((i,k)=>setTimeout(()=>externalDone(list.find(t=>t.id===i.id),i.status),k*10000))}catch(e){}
 }
 function externalDone(t,st){
   if(!t||S.doneIds.includes(t.id))return;
@@ -673,7 +673,7 @@ function celebrate(t,force){
   p.className='';void p.offsetWidth;p.className='v-'+v+' show';
   audio();SFX[v]();
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)scene(v);
-  clearTimeout(p._t);p._t=setTimeout(closeParty,5200);
+  clearTimeout(p._t);p._t=setTimeout(closeParty,9000);
 }
 function closeParty(){const mv=$('mvid');mv.pause();mv.onended=null;mv.style.display='none';document.body.appendChild(mv);$('party').className='';$('meme').innerHTML='';cancelAnimationFrame(anim);anim=0}
 
